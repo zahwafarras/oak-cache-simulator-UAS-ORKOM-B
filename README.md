@@ -4,7 +4,7 @@ Project Akhir Organisasi dan Arsitektur Komputer, Informatika, Universitas Bengk
 
 Tema: **Cache memory**. Pertanyaan: seberapa besar 2-way set associative mengurangi conflict miss dibanding direct-mapped, pada workload sekuensial, acak, dan berbenturan, dan apa harganya?
 
-## Anggota dan peran
+## Anggota
 
 | Nama | NPM |
 |---|---|
