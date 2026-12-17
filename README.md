@@ -6,11 +6,11 @@ Tema: **Cache memory**. Pertanyaan: seberapa besar 2-way set associative mengura
 
 ## Anggota dan peran
 
-| Nama | NPM | Peran |
+| Nama | NPM |
 |---|---|---|
-| Nikeisha Perlita Salsabila CST. | G1A025010 | Architecture Designer |
-| Ignes Puspa Lestari | G1A025018 | Simulation Engineer |
-| Zahwa Farras Azzahra | G1A025026 | Performance Analyst |
+| Nikeisha Perlita Salsabila CST. | G1A025010 |
+| Ignes Puspa Lestari | G1A025018 |
+| Zahwa Farras Azzahra | G1A025026 |
 
 ## Isi
 
