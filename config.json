@@ -11,13 +11,3 @@
     "2WAY_FIFO": {"ways": 2, "policy": "FIFO"}
   }
 }
-
-//REVISI
-{
-  "cache_size_bytes": 1024,
-  "block_size_bytes": 32,
-  "associativity": 4,
-  "replacement_policy": "LRU",
-  "hit_latency_cycles": 1,
-  "miss_penalty_cycles": 50
-}
