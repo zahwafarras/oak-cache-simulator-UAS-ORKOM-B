@@ -59,7 +59,6 @@ Riwayat pengembangan, perubahan desain dari *baseline* ke konfigurasi usulan, se
 * **GitHub Repository:** [https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B](https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B)
 
 ---
-
 ## Struktur Proyek
 ```text
 cache_project/
