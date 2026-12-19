@@ -52,3 +52,21 @@ Satu alamat desimal per baris. Tambah workload dengan menaruh berkas `.txt` di `
 ## Dokumentasi penggunaan AI generatif
 
 Kerangka kode, workload, dan draf dokumen dibuat dengan bantuan Claude (Anthropic). Semua angka pada laporan berasal dari menjalankan `run_experiments.py`. Kelompok wajib menjalankan ulang, memverifikasi, dan memahami kode.
+
+##REVISI
+## Repositori & Version Control
+Riwayat pengembangan, perubahan desain dari *baseline* ke konfigurasi usulan, serta log *commit* proyek ini dapat ditelusuri melalui repositori Git berikut:
+* **GitHub Repository:** [https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B](https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B)
+
+---
+
+## Struktur Proyek
+```text
+cache_project/
+├── config.json              # Parameter arsitektur cache dan konfigurasi eksperimen
+├── generate_workloads.py    # Generator 5 pola akses memori (sequential, random, loop3, hotcold, thrash)
+├── cache_sim.py             # Modul utama simulasi pemetaan cache dan kebijakan replacement
+├── run_experiments.py       # Skrip otomatisasi eksperimen lintas konfigurasi dan workload
+├── tests/
+│   └── test_cache.py        # Unit test fungsional dan edge cases
+└── README.md                # Dokumentasi proyek, panduan reproduksi, dan batasan model
