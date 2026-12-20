@@ -3,7 +3,7 @@ Project Akhir Organisasi dan Arsitektur Komputer, Informatika, Universitas Bengk
 Nikeisha Perlita Salsabila CST. (G1A025010), Ignes Puspa Lestari (G1A025018), Zahwa Farras Azzahra (G1A025026).
 
 Repository awal: https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B
-Revisi berdasarkan main (commit 0e82412), diunggah ke branch revisi-project-uas untuk ditinjau sebelum merge. Baseline 32 byte dipertahankan, dengan tambahan eksperimen 4-way dan 2-way XOR-fold.
+Revisi berdasarkan main (commit 0e82412), digabungkan ke branch main melalui pull request #1. Baseline 32 byte dipertahankan, dengan tambahan eksperimen 4-way dan 2-way XOR-fold.
 
 ## Menjalankan di Windows (atau Linux/macOS)
 Buka folder project di VS Code, pilih Terminal > New Terminal.
@@ -41,4 +41,4 @@ loop3: 2-way LRU 0% / 11 siklus; 4-way LRU dan 2-way XOR 99,5% / 1,05 siklus. Pa
 ## Audit, AI dan lisensi
 Kode awal, catatan kontribusi, dan proposal berasal dari kelompok; README awal menyebut Claude. ChatGPT membantu audit, rancangan alternatif, implementasi pengujian, eksperimen dan revisi laporan 20 Desember 2026. Angka dihasilkan dari kode nyata; kelompok belum diklaim menjalankan ulang revisi. Catat verifikasi mandiri dan kontribusi aktual sebelum mengumpulkan. Jangan mengisi penilaian/refleksi orang lain.
 Dependensi NumPy berlisensi BSD-3-Clause (distribusi dapat menyertakan komponen dengan lisensi lain); Matplotlib memakai lisensi Matplotlib berbasis PSF. Tidak ada kode paket yang dibundel. Lihat metadata lisensi paket pada instalasi; repositori awal tidak memiliki LICENSE, sehingga kelompok harus menyepakati lisensi bila akan menerbitkan penggunaan ulang. Tidak menetapkan lisensi atas nama kelompok.
-Laporan terbaru: docs/Laporan_OAK_Cache_Revisi.docx. Dokumen awal tetap tersedia di riwayat Git dan dokumen asli di docs/. Slide awal 7 slide belum sinkron dengan revisi; perbarui sebelum presentasi. Lampiran individu revisi dan arsip ZIP privat tidak diunggah.
+Laporan terbaru: [docs/Laporan_OAK_Cache_Revisi.docx](docs/Laporan_OAK_Cache_Revisi.docx), menggunakan file Word terbaru yang diberikan kelompok, termasuk lampiran logbook, refleksi dan peer assessment. Versi sebelumnya tetap tersedia di riwayat Git. Slide awal 7 slide belum sinkron dengan revisi; perbarui sebelum presentasi.
