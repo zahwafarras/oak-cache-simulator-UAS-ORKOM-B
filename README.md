@@ -69,6 +69,30 @@ cache_project/
 ├── tests/
 │   └── test_cache.py        # Unit test fungsional dan edge cases
 └── README.md                # Dokumentasi proyek, panduan reproduksi, dan batasan model
+```
+## Cara Menjalankan & Mengulang Eksperimen via config.json
+Untuk mereproduksi eksperimen atau menguji skenario desain cache baru, ikuti langkah berikut:Langkah 
+1: Ubah Parameter pada config.jsonBuka file config.json dan sesuaikan nilai parameter arsitektur yang diinginkan. Contoh struktur konfigurasi:
+{
+  "cache_size_bytes": 1024,
+  "block_size_bytes": 32,
+  "associativity": 4,
+  "replacement_policy": "LRU",
+  "hit_latency_cycles": 1,
+  "miss_penalty_cycles": 50
+}
+Langkah 2: Bangkitkan Beban Kerja (Workloads)
+Jalankan generator untuk membuat ulang berkas jejak alamat memori (memory trace):
+Bash
+python generate_workloads.py
+Langkah 3: Jalankan Simulasi Utama / Eksperimen
+Eksekusi skrip eksperimen untuk memproses seluruh workload berdasarkan config.json terbaru:
+Bash
+python run_experiments.py
+Langkah 4: Verifikasi dengan Unit Test
+Pastikan seluruh skenario fungsional dan kasus batas (edge cases) berjalan tanpa galat:
+Bash
+python -m unittest discover -s tests -v
 
 ## Asumsi Model & Batasan Simulator
 Agar interpretasi hasil eksperimen tetap akurat, simulator ini dibangun dengan batasan berikut:
@@ -76,7 +100,3 @@ Agar interpretasi hasil eksperimen tetap akurat, simulator ini dibangun dengan b
 Bukan Pengukuran Waktu Fisik Nyata (Non-Wall-Clock Timing): Simulator memodelkan perilaku arsitektur secara fungsional dan berbasis siklus logis (logical cycles / jumlah hit dan miss). Angka AMAT atau latensi merupakan estimasi matematis berdasarkan parameter konfigurasi, bukan pengukuran waktu eksekusi fisik (nanodetik/milidetik) pada silikon prosesor nyata.
 
 Abstraksi Hierarki Memori: Simulasi berfokus pada satu tingkat cache (L1) dan mengasumsikan miss penalty bersifat konstan tanpa memodelkan antrean bus, DRAM refresh, maupun prefetcher perangkat keras.
-
-Akses Alamat Tunggal: Setiap entri pada workload merepresentasikan satu referensi alamat memori secara berurutan (single-threaded trace) tanpa out-of-order execution maupun pipeline stall eksternal.
-
-Data Aktual Diabaikan: Simulator hanya melacak metadata tag, valid bit, dan urutan replacement tanpa menyimpan isi byte data sebenarnya.
