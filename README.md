@@ -73,14 +73,15 @@ cache_project/
 ## Cara Menjalankan & Mengulang Eksperimen via config.json
 Untuk mereproduksi eksperimen atau menguji skenario desain cache baru, ikuti langkah berikut:Langkah 
 - Langkah 1: Ubah Parameter pada config.jsonBuka file config.json dan sesuaikan nilai parameter arsitektur yang diinginkan. Contoh struktur konfigurasi:
-{
+```{
   "cache_size_bytes": 1024,
   "block_size_bytes": 32,
   "associativity": 4,
   "replacement_policy": "LRU",
   "hit_latency_cycles": 1,
   "miss_penalty_cycles": 50
-}
+} 
+```
 - Langkah 2: Bangkitkan Beban Kerja (Workloads)
 Jalankan generator untuk membuat ulang berkas jejak alamat memori (memory trace):
 Bash
