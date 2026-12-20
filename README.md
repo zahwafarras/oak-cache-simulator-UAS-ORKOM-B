@@ -53,7 +53,7 @@ Satu alamat desimal per baris. Tambah workload dengan menaruh berkas `.txt` di `
 
 Kerangka kode, workload, dan draf dokumen dibuat dengan bantuan Claude (Anthropic). Semua angka pada laporan berasal dari menjalankan `run_experiments.py`. Kelompok wajib menjalankan ulang, memverifikasi, dan memahami kode.
 
-##REVISI
+## REVISI
 ## Repositori & Version Control
 Riwayat pengembangan, perubahan desain dari *baseline* ke konfigurasi usulan, serta log *commit* proyek ini dapat ditelusuri melalui repositori Git berikut:
 * **GitHub Repository:** [https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B](https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B)
@@ -69,3 +69,14 @@ cache_project/
 ├── tests/
 │   └── test_cache.py        # Unit test fungsional dan edge cases
 └── README.md                # Dokumentasi proyek, panduan reproduksi, dan batasan model
+
+## Asumsi Model & Batasan Simulator
+Agar interpretasi hasil eksperimen tetap akurat, simulator ini dibangun dengan batasan berikut:
+
+Bukan Pengukuran Waktu Fisik Nyata (Non-Wall-Clock Timing): Simulator memodelkan perilaku arsitektur secara fungsional dan berbasis siklus logis (logical cycles / jumlah hit dan miss). Angka AMAT atau latensi merupakan estimasi matematis berdasarkan parameter konfigurasi, bukan pengukuran waktu eksekusi fisik (nanodetik/milidetik) pada silikon prosesor nyata.
+
+Abstraksi Hierarki Memori: Simulasi berfokus pada satu tingkat cache (L1) dan mengasumsikan miss penalty bersifat konstan tanpa memodelkan antrean bus, DRAM refresh, maupun prefetcher perangkat keras.
+
+Akses Alamat Tunggal: Setiap entri pada workload merepresentasikan satu referensi alamat memori secara berurutan (single-threaded trace) tanpa out-of-order execution maupun pipeline stall eksternal.
+
+Data Aktual Diabaikan: Simulator hanya melacak metadata tag, valid bit, dan urutan replacement tanpa menyimpan isi byte data sebenarnya.
