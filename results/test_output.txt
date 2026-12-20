@@ -9,8 +9,18 @@ test_s6_fifo_differs (test_cache.TestCache.test_s6_fifo_differs) ... ok
 test_s7_empty_trace (test_cache.TestCache.test_s7_empty_trace) ... ok
 test_s8_invalid_inputs (test_cache.TestCache.test_s8_invalid_inputs) ... ok
 test_s9_large_address (test_cache.TestCache.test_s9_large_address) ... ok
+test_accounting_and_capacity (test_cache_revisi.TestRevision.test_accounting_and_capacity) ... ok
+test_address_reconstruction (test_cache_revisi.TestRevision.test_address_reconstruction) ... ok
+test_against_reference_model (test_cache_revisi.TestRevision.test_against_reference_model) ... ok
+test_four_way_loop3 (test_cache_revisi.TestRevision.test_four_way_loop3) ... ok
+test_invalid_indexing (test_cache_revisi.TestRevision.test_invalid_indexing) ... ok
+test_same_block (test_cache_revisi.TestRevision.test_same_block) ... ok
+test_thrashing_before (test_cache_revisi.TestRevision.test_thrashing_before) ... ok
+test_xor_collision_and_eviction (test_cache_revisi.TestRevision.test_xor_collision_and_eviction) ... ok
+test_xor_loop3 (test_cache_revisi.TestRevision.test_xor_loop3) ... ok
+test_xor_single_set (test_cache_revisi.TestRevision.test_xor_single_set) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.002s
+Ran 21 tests in 0.339s
 
 OK

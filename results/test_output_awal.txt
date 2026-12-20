@@ -1,0 +1,28 @@
+test_s10_amat (test_cache.TestCache.test_s10_amat) ... ok
+test_s11_fully_assoc (test_cache.TestCache.test_s11_fully_assoc) ... ok
+test_s1_cold_miss_then_hit (test_cache.TestCache.test_s1_cold_miss_then_hit) ... ok
+test_s2_block_boundary (test_cache.TestCache.test_s2_block_boundary) ... ok
+test_s3_dm_conflict (test_cache.TestCache.test_s3_dm_conflict) ... ok
+test_s4_2way_resolves_conflict (test_cache.TestCache.test_s4_2way_resolves_conflict) ... ok
+test_s5_lru_order (test_cache.TestCache.test_s5_lru_order) ... ok
+test_s6_fifo_differs (test_cache.TestCache.test_s6_fifo_differs) ... ok
+test_s7_empty_trace (test_cache.TestCache.test_s7_empty_trace) ... ok
+test_s8_invalid_inputs (test_cache.TestCache.test_s8_invalid_inputs) ... ok
+test_s9_large_address (test_cache.TestCache.test_s9_large_address) ... ok
+test_s10_amat (test_cache_revisi.TestCache.test_s10_amat) ... ok
+test_s11_fully_assoc (test_cache_revisi.TestCache.test_s11_fully_assoc) ... ok
+test_s12_thrashing (test_cache_revisi.TestCache.test_s12_thrashing) ... ok
+test_s1_cold_miss_then_hit (test_cache_revisi.TestCache.test_s1_cold_miss_then_hit) ... ok
+test_s2_block_boundary (test_cache_revisi.TestCache.test_s2_block_boundary) ... ok
+test_s3_dm_conflict (test_cache_revisi.TestCache.test_s3_dm_conflict) ... ok
+test_s4_2way_resolves_conflict (test_cache_revisi.TestCache.test_s4_2way_resolves_conflict) ... ok
+test_s5_lru_order (test_cache_revisi.TestCache.test_s5_lru_order) ... ok
+test_s6_fifo_differs (test_cache_revisi.TestCache.test_s6_fifo_differs) ... ok
+test_s7_empty_trace (test_cache_revisi.TestCache.test_s7_empty_trace) ... ok
+test_s8_invalid_inputs (test_cache_revisi.TestCache.test_s8_invalid_inputs) ... ok
+test_s9_large_address (test_cache_revisi.TestCache.test_s9_large_address) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.002s
+
+OK

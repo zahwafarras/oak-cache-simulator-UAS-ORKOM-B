@@ -1,0 +1,6 @@
+workload,design,accesses,hits,misses,compulsory,non_compulsory,evictions,hit_rate,amat,comparators
+0_16_32,DM,300,99,201,3,198,199,33.0,7.7,1
+0_16_32,2WAY_LRU,300,0,300,3,297,298,0.0,11.0,2
+0_16_32,2WAY_FIFO,300,0,300,3,297,298,0.0,11.0,2
+0_16_32,4WAY_LRU,300,297,3,3,0,0,99.0,1.1,4
+0_16_32,2WAY_XOR,300,297,3,3,0,0,99.0,1.1,2
