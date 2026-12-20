@@ -72,7 +72,7 @@ cache_project/
 ```
 ## Cara Menjalankan & Mengulang Eksperimen via config.json
 Untuk mereproduksi eksperimen atau menguji skenario desain cache baru, ikuti langkah berikut:Langkah 
-- 1: Ubah Parameter pada config.jsonBuka file config.json dan sesuaikan nilai parameter arsitektur yang diinginkan. Contoh struktur konfigurasi:
+- Langkah 1: Ubah Parameter pada config.jsonBuka file config.json dan sesuaikan nilai parameter arsitektur yang diinginkan. Contoh struktur konfigurasi:
 {
   "cache_size_bytes": 1024,
   "block_size_bytes": 32,
