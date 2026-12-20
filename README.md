@@ -1,104 +1,44 @@
-# Simulator Cache: Direct-Mapped vs 2-Way Set Associative (LRU/FIFO)
-
+# Simulator cache — Direct-mapped vs 2-way set associative (LRU/FIFO)
 Project Akhir Organisasi dan Arsitektur Komputer, Informatika, Universitas Bengkulu.
+Nikeisha Perlita Salsabila CST. (G1A025010), Ignes Puspa Lestari (G1A025018), Zahwa Farras Azzahra (G1A025026).
 
-Tema: **Cache memory**. Pertanyaan: seberapa besar 2-way set associative mengurangi conflict miss dibanding direct-mapped, pada workload sekuensial, acak, dan berbenturan, dan apa harganya?
+Repository awal: https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B
+Revisi berdasarkan main (commit 0e82412), diunggah ke branch revisi-project-uas untuk ditinjau sebelum merge. Baseline 32 byte dipertahankan, dengan tambahan eksperimen 4-way dan 2-way XOR-fold.
 
-## Anggota
-
-| Nama | NPM |
-|---|---|
-| Nikeisha Perlita Salsabila CST. | G1A025010 |
-| Ignes Puspa Lestari | G1A025018 |
-| Zahwa Farras Azzahra | G1A025026 |
-
-## Isi
-
-| Berkas | Fungsi |
-|---|---|
-| `cache_sim.py` | Model cache (tag/status saja, read-only): Direct-Mapped (`ways=1`) dan N-way (LRU/FIFO), statistik, log eviction |
-| `generate_workloads.py` | Membuat 5 workload deterministik (seed 42) ke `workloads/` |
-| `config.json` | Parameter: 8 blok, blok 4 byte, miss penalty 10 siklus, hit time, daftar desain |
-| `run_experiments.py` | Menjalankan semua desain x workload, menulis `results/*.csv` dan grafik |
-| `tests/test_cache.py` | 11 skenario uji fungsional (termasuk kasus batas) |
-| `results/` | `results.csv`, `sensitivity.csv`, `hit_rate.png`, `amat.png`, `block_diagram.png`, `test_output.txt` |
-| `docs/` | Laporan, slide presentasi, lampiran proposal/logbook/refleksi |
-
-## Cara menjalankan
-
-Butuh Python 3.9+. Grafik membutuhkan `matplotlib` dan `numpy`.
-
-```bash
-pip install -r requirements.txt
-python generate_workloads.py                # membuat workloads/*.txt
-python -m unittest discover -s tests -v     # 11 uji fungsional
-python run_experiments.py                   # menghasilkan results/
-```
-
-Di Windows, jika `python` tidak dikenali, gunakan `py` sebagai gantinya (misalnya `py run_experiments.py`).
-
-## Asumsi dan batas model
-
-- Alamat byte; kapasitas 8 blok x 4 byte = 32 byte, sama untuk semua desain.
-- Hanya akses baca; tidak ada write policy dan tidak ada data, hanya tag.
-- **AMAT** = hit time + miss rate x miss penalty. Satuannya *siklus model*, bukan waktu fisik, dan tidak divalidasi pada perangkat keras nyata.
-- Biaya relatif desain = jumlah pembanding tag per akses (1 untuk DM, 2 untuk 2-way).
-- Hit time 2-way yang sama dengan DM (1,0) adalah asumsi optimistis; `sensitivity.csv` menguji hit time 1,1 sampai 1,5.
-
-## Format trace
-
-Satu alamat desimal per baris. Tambah workload dengan menaruh berkas `.txt` di `workloads/` dan menambah namanya di `config.json`.
-
-## Dokumentasi penggunaan AI generatif
-
-Kerangka kode, workload, dan draf dokumen dibuat dengan bantuan Claude (Anthropic). Semua angka pada laporan berasal dari menjalankan `run_experiments.py`. Kelompok wajib menjalankan ulang, memverifikasi, dan memahami kode.
-
-## REVISI
-## Repositori & Version Control
-Riwayat pengembangan, perubahan desain dari *baseline* ke konfigurasi usulan, serta log *commit* proyek ini dapat ditelusuri melalui repositori Git berikut:
-* **GitHub Repository:** [https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B](https://github.com/zahwafarras/oak-cache-simulator-UAS-ORKOM-B)
-
----
-## Struktur Proyek
-```text
-cache_project/
-├── config.json              # Parameter arsitektur cache dan konfigurasi eksperimen
-├── generate_workloads.py    # Generator 5 pola akses memori (sequential, random, loop3, hotcold, thrash)
-├── cache_sim.py             # Modul utama simulasi pemetaan cache dan kebijakan replacement
-├── run_experiments.py       # Skrip otomatisasi eksperimen lintas konfigurasi dan workload
-├── tests/
-│   └── test_cache.py        # Unit test fungsional dan edge cases
-└── README.md                # Dokumentasi proyek, panduan reproduksi, dan batasan model
-```
-## Cara Menjalankan & Mengulang Eksperimen via config.json
-Untuk mereproduksi eksperimen atau menguji skenario desain cache baru, ikuti langkah berikut:Langkah 
-- Langkah 1: Ubah Parameter pada config.jsonBuka file config.json dan sesuaikan nilai parameter arsitektur yang diinginkan. Contoh struktur konfigurasi:
-```
-{
-  "cache_size_bytes": 1024,
-  "block_size_bytes": 32,
-  "associativity": 4,
-  "replacement_policy": "LRU",
-  "hit_latency_cycles": 1,
-  "miss_penalty_cycles": 50
-} 
-```
-- Langkah 2: Bangkitkan Beban Kerja (Workloads)
-Jalankan generator untuk membuat ulang berkas jejak alamat memori (memory trace):
-Bash
+## Menjalankan di Windows (atau Linux/macOS)
+Buka folder project di VS Code, pilih Terminal > New Terminal.
+```sh
+python -m pip install -r requirements.txt
 python generate_workloads.py
-- Langkah 3: Jalankan Simulasi Utama / Eksperimen
-Eksekusi skrip eksperimen untuk memproses seluruh workload berdasarkan config.json terbaru:
-Bash
-python run_experiments.py
-- Langkah 4: Verifikasi dengan Unit Test
-Pastikan seluruh skenario fungsional dan kasus batas (edge cases) berjalan tanpa galat:
-Bash
 python -m unittest discover -s tests -v
+python run_experiments.py
+python run_revision.py
+python coba.py
+```
+Jika Windows tidak mengenali python, ganti dengan py. Python 3.9+; audit dilakukan di Python 3.12.16, matplotlib 3.10.8, NumPy 2.3.5. Versi dependency yang terpasang boleh berbeda; catat bila hasil berbeda. Semua skrip dijalankan dari root project.
 
-## Asumsi Model & Batasan Simulator
-Agar interpretasi hasil eksperimen tetap akurat, simulator ini dibangun dengan batasan berikut:
+## Alur program
+Alamat byte → tentukan blok dan offset → hitung indeks set → cek tag → hit (LRU memperbarui urutan; FIFO tidak) atau miss → isi baris, jika penuh buang korban → statistik.
+Cache kosong untuk setiap desain dan trace. Model tag/status saja, read-only. Tidak ada data aktual, write policy, CPU, hierarki multi-level, prefetch atau pengukuran hardware.
 
-Bukan Pengukuran Waktu Fisik Nyata (Non-Wall-Clock Timing): Simulator memodelkan perilaku arsitektur secara fungsional dan berbasis siklus logis (logical cycles / jumlah hit dan miss). Angka AMAT atau latensi merupakan estimasi matematis berdasarkan parameter konfigurasi, bukan pengukuran waktu eksekusi fisik (nanodetik/milidetik) pada silikon prosesor nyata.
+## Konfigurasi dan eksperimen
+- config.json: baseline, jumlah blok 8, ukuran blok 4 byte, miss penalty 10, hit time DM/2WAY 1.0, daftar desain DM/2WAY_LRU/2WAY_FIFO. Ubah nilai yang sudah ada, bukan menambah field asing. Grafik baseline khusus tiga desain tersebut.
+- revisi_config.json: konfigurasi terpisah dengan struktur num_blocks, block_size, miss_penalty, hit_time (angka tunggal), workloads, designs, random_seeds, sensitivity_hit_times. Empat parameter ukuran/latensi dijaga sama. 4WAY_LRU hanya mengubah ways; 2WAY_XOR hanya mengubah indexing menjadi xor_fold. Jangan mengganti config.json dengan file ini.
+- Tambah workload desimal satu alamat per baris di workloads/ dan tambahkan nama tanpa .txt pada workloads di konfigurasi yang sesuai. Pola xor_collision dihasilkan oleh run_revision.py.
+- Untuk membandingkan revisi, gunakan konfigurasi bawaan; mengubah ukuran blok/kapasitas bisa mengubah pola konflik sehingga kesimpulan awal perlu diuji ulang. Parameter pangkat dua, ways ≤ num_blocks. Sensitivitas revisi memakai 2WAY_LRU sebagai acuan, lima seed pada random (42–46).
+- Hasil awal ada di results/results.csv dan sensitivity.csv. Hasil baru di results/revision/results.csv, random_multiseed.csv, random_summary.csv, sensitivity.csv, hit_rate.png dan amat.png serta trace random per seed. results/test_output.txt adalah log 21 tes sesudah revisi; test_output_awal.txt berisi 23 metode awal (11 duplikat; 12 skenario unik). Model referensi memeriksa 160.000 akses.
 
-Abstraksi Hierarki Memori: Simulasi berfokus pada satu tingkat cache (L1) dan mengasumsikan miss penalty bersifat konstan tanpa memodelkan antrean bus, DRAM refresh, maupun prefetcher perangkat keras.
+## Kontribusi desain yang diusulkan
+Masalah loop3: alamat 0/32/64 semua ke set 0 pada 2-way modulo; hanya dua tempat.
+4-way menampung tiga blok tetapi memakai empat pembanding tag. Alternatif 2-way XOR-fold menyebarkan blok menjadi set 0,2,1 tanpa menambah kapasitas atau jumlah pembanding.
+Rumus: block=addr//block_size; (tag,raw_index)=divmod(block,num_sets); index=raw_index XOR fold(tag). Fold melakukan XOR semua kelompok bit tag yang selebar bit indeks. Tag tetap sama; indeks awal dapat dipulihkan dengan XOR yang sama. Bukan penemuan XOR baru: kontribusi tingkat project adalah penerapan dan evaluasi pemetaan ini dengan batas dua komparator, usulan dibantu AI dan harus dipahami serta disetujui kelompok.
+Kelemahan: xor_collision (0/20/40 berulang) semua ke set 0 pada XOR, sehingga 0% hit. Ini sengaja diuji sebagai kasus batas.
+AMAT = hit time + miss rate × miss penalty (siklus model, bukan nanodetik). Angka hit time sama bersifat optimistis. XOR perlu logika tambahan dan mungkin menaikkan hit time; 4-way juga menambah tag bits dan metadata. Jumlah pembanding adalah proksi biaya, bukan luas/energi fisik.
+
+## Hasil utama (aktual)
+loop3: 2-way LRU 0% / 11 siklus; 4-way LRU dan 2-way XOR 99,5% / 1,05 siklus. Pada XOR collision, 2-way LRU 99,5% / 1,05 dan XOR 0% / 11. Random lima seed: tidak ada pemenang universal; baca rata-rata dan SD sampel di CSV. Rekomendasi XOR hanya bagi workload konflik seperti loop3 ketika komparator terbatas dan distribusi indeks sudah diprofilkan.
+ 
+## Audit, AI dan lisensi
+Kode awal, catatan kontribusi, dan proposal berasal dari kelompok; README awal menyebut Claude. ChatGPT membantu audit, rancangan alternatif, implementasi pengujian, eksperimen dan revisi laporan 20 Desember 2026. Angka dihasilkan dari kode nyata; kelompok belum diklaim menjalankan ulang revisi. Catat verifikasi mandiri dan kontribusi aktual sebelum mengumpulkan. Jangan mengisi penilaian/refleksi orang lain.
+Dependensi NumPy berlisensi BSD-3-Clause (distribusi dapat menyertakan komponen dengan lisensi lain); Matplotlib memakai lisensi Matplotlib berbasis PSF. Tidak ada kode paket yang dibundel. Lihat metadata lisensi paket pada instalasi; repositori awal tidak memiliki LICENSE, sehingga kelompok harus menyepakati lisensi bila akan menerbitkan penggunaan ulang. Tidak menetapkan lisensi atas nama kelompok.
+Laporan terbaru: docs/Laporan_OAK_Cache_Revisi.docx. Dokumen awal tetap tersedia di riwayat Git dan dokumen asli di docs/. Slide awal 7 slide belum sinkron dengan revisi; perbarui sebelum presentasi. Lampiran individu revisi dan arsip ZIP privat tidak diunggah.

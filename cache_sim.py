@@ -37,13 +37,18 @@ class Stats:
 
 class Cache:
     def __init__(self, num_blocks=8, block_size=4, ways=1, policy="LRU",
-                 hit_time=1.0, miss_penalty=10.0):
+                 hit_time=1.0, miss_penalty=10.0, indexing="modulo"):
         if not (_is_pow2(num_blocks) and _is_pow2(block_size) and _is_pow2(ways)):
             raise ValueError("num_blocks, block_size, ways harus pangkat dua")
         if ways > num_blocks:
             raise ValueError("ways tidak boleh melebihi num_blocks")
         if policy not in ("LRU", "FIFO"):
             raise ValueError("policy harus LRU atau FIFO")
+        if indexing not in ("modulo", "xor_fold"):
+            raise ValueError("indexing harus modulo atau xor_fold")
+        if hit_time < 0 or miss_penalty < 0:
+            raise ValueError("latensi tidak boleh negatif")
+        self.indexing = indexing
         self.num_blocks, self.block_size, self.ways = num_blocks, block_size, ways
         self.num_sets = num_blocks // ways
         self.policy = policy
@@ -53,12 +58,25 @@ class Cache:
         self.stats = Stats(hit_time=hit_time, miss_penalty=miss_penalty)
         self.eviction_log = []  # (alamat_blok_dibuang, index_set)
 
+    def _fold(self, tag):
+        # XOR semua kelompok bit tag selebar bit indeks.
+        if self.indexing == "modulo" or self.num_sets == 1:
+            return 0
+        mask = self.num_sets - 1
+        bits = self.num_sets.bit_length() - 1
+        result = 0
+        while tag:
+            result ^= tag & mask
+            tag >>= bits
+        return result
+
     def split(self, addr: int):
         """Pecah alamat byte menjadi (tag, index, offset)."""
         if addr < 0:
             raise ValueError("alamat tidak boleh negatif")
         block = addr // self.block_size
-        return block // self.num_sets, block % self.num_sets, addr % self.block_size
+        tag, index = divmod(block, self.num_sets)
+        return tag, index ^ self._fold(tag), addr % self.block_size
 
     def access(self, addr: int) -> bool:
         tag, index, _ = self.split(addr)
@@ -78,7 +96,7 @@ class Cache:
         if len(s) >= self.ways:
             victim = s.pop(0)
             st.evictions += 1
-            self.eviction_log.append((victim * self.num_sets + index, index))
+            self.eviction_log.append((victim * self.num_sets + (index ^ self._fold(victim)), index))
         s.append(tag)
         return False
 

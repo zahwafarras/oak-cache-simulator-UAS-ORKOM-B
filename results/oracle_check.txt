@@ -1,0 +1,1 @@
+160000 akses (16 konfigurasi x 10000), seed 601; hasil hit/miss cocok dengan model referensi berbasis nomor blok.

@@ -1,5 +1,7 @@
 """Membuat file workload deterministik (seed tetap) di folder workloads/."""
 import random
+from pathlib import Path
+Path("workloads").mkdir(exist_ok=True)
 
 def save(name, trace):
     with open(f"workloads/{name}.txt", "w") as f:

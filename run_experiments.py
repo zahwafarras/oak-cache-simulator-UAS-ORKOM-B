@@ -1,5 +1,7 @@
 """Menjalankan semua desain pada semua workload; menulis results/*.csv dan grafik."""
 import csv, json
+from pathlib import Path
+Path("results").mkdir(exist_ok=True)
 from cache_sim import Cache, load_trace
 
 cfg = json.load(open("config.json"))
@@ -22,7 +24,7 @@ with open("results/results.csv", "w", newline="") as f:
 sens = []
 for w in cfg["workloads"]:
     trace = load_trace(f"workloads/{w}.txt")
-    base = Cache(cfg["num_blocks"], cfg["block_size"], 1, "LRU", 1.0, cfg["miss_penalty"])
+    base = Cache(cfg["num_blocks"], cfg["block_size"], 1, "LRU", cfg["hit_time"]["DM"], cfg["miss_penalty"])
     base.run(trace)
     for ht in cfg["hit_time_2way_sensitivity"]:
         c = Cache(cfg["num_blocks"], cfg["block_size"], 2, "LRU", ht, cfg["miss_penalty"])
