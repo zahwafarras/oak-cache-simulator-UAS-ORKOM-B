@@ -72,7 +72,7 @@ cache_project/
 ```
 ## Cara Menjalankan & Mengulang Eksperimen via config.json
 Untuk mereproduksi eksperimen atau menguji skenario desain cache baru, ikuti langkah berikut:Langkah 
-1: Ubah Parameter pada config.jsonBuka file config.json dan sesuaikan nilai parameter arsitektur yang diinginkan. Contoh struktur konfigurasi:
+- 1: Ubah Parameter pada config.jsonBuka file config.json dan sesuaikan nilai parameter arsitektur yang diinginkan. Contoh struktur konfigurasi:
 {
   "cache_size_bytes": 1024,
   "block_size_bytes": 32,
@@ -81,15 +81,15 @@ Untuk mereproduksi eksperimen atau menguji skenario desain cache baru, ikuti lan
   "hit_latency_cycles": 1,
   "miss_penalty_cycles": 50
 }
-Langkah 2: Bangkitkan Beban Kerja (Workloads)
+- Langkah 2: Bangkitkan Beban Kerja (Workloads)
 Jalankan generator untuk membuat ulang berkas jejak alamat memori (memory trace):
 Bash
 python generate_workloads.py
-Langkah 3: Jalankan Simulasi Utama / Eksperimen
+- Langkah 3: Jalankan Simulasi Utama / Eksperimen
 Eksekusi skrip eksperimen untuk memproses seluruh workload berdasarkan config.json terbaru:
 Bash
 python run_experiments.py
-Langkah 4: Verifikasi dengan Unit Test
+- Langkah 4: Verifikasi dengan Unit Test
 Pastikan seluruh skenario fungsional dan kasus batas (edge cases) berjalan tanpa galat:
 Bash
 python -m unittest discover -s tests -v
